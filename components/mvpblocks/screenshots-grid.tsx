@@ -76,23 +76,37 @@ export default function ScreenshotsGridSection() {
         </p>
       </div>
 
-      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {screenshots.map((s) => (
-          <div
-            key={s.src}
-            className="border-border/60 bg-card/30 overflow-hidden rounded-2xl border"
-          >
-            <div className="relative aspect-4/3 w-full">
-              <Image
-                src={s.src}
-                alt={s.alt}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover"
-              />
+      <div className="mt-12 columns-1 gap-4 sm:columns-2 lg:columns-3">
+        {screenshots.map((s) => {
+          const isMobile = s.src.includes("/mobile/");
+
+          return (
+            <div key={s.src} className="mb-4 break-inside-avoid">
+              <div className="border-border/60 bg-card/30 overflow-hidden rounded-2xl border">
+                {isMobile ? (
+                  <Image
+                    src={s.src}
+                    alt={s.alt}
+                    width={900}
+                    height={1800}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="h-auto w-full object-contain"
+                  />
+                ) : (
+                  <div className="relative h-48 w-full sm:h-56">
+                    <Image
+                      src={s.src}
+                      alt={s.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );
